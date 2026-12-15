@@ -296,7 +296,7 @@ $('ekind').onclick=e=>{const b=e.target.closest('button');if(!b)return;setKind(b
 $('lmon').onchange=rEn;
 function resetForm(){EID=null;$('eamt').value='';$('enote').value='';$('ecd').value='';$('esave').textContent='บันทึก';$('ecancel').hidden=true}
 $('ecancel').onclick=()=>{resetForm();$('emsg').textContent=''};
-$('esave').onclick=()=>{const a=num($('eamt').value),d=$('edate').value,acc=$('eacc').value,cdv=$('ecd').value,xf=EK=='xf';let c='',to='';
+$('esave').onclick=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();const a=num($('eamt').value),d=$('edate').value,acc=$('eacc').value,cdv=$('ecd').value,xf=EK=='xf';let c='',to='';
 if(!(a>0)){$('emsg').textContent='ใส่จำนวนเงินมากกว่า 0';$('eamt').focus();return}if(!d){$('emsg').textContent='เลือกวันที่';return}if(!acc){$('emsg').textContent='เลือกบัญชี (เพิ่มบัญชีได้ที่แท็บ เงินสด)';return}
 if(xf){to=$('eto').value;if(!to||to==acc){$('emsg').textContent='เลือกบัญชีปลายทางให้ต่างจากบัญชีต้นทาง';return}}else{c=$('ecat').value;if(!c){$('emsg').textContent='เลือกหมวด (เพิ่มหมวดได้ที่ตั้งค่า)';return}}
 const rec={date:d,cat:c,amt:a,note:$('enote').value.trim(),acc};if(cdv&&cdv!=d)rec.cd=cdv;if(xf){rec.xf=1;rec.to=to}
