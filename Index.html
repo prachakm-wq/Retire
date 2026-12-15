@@ -308,11 +308,14 @@ if(b.dataset.a=='edit'){const t=S.tx.find(x=>x.id==id);if(!t)return;EID=id;const
 $('eacc').innerHTML=accOpts(t.acc);if(t.xf)$('eto').innerHTML=accOpts(t.to);$('eamt').value=t.amt;$('edate').value=t.date;$('ecd').value=t.cd||'';$('enote').value=t.note||'';$('esave').textContent='อัปเดตรายการ';$('ecancel').hidden=false;$('eform').scrollIntoView({behavior:'smooth',block:'start'})}};
 
 let okT;
+const RO=['eamt','enote','ecd'];
+function okClose(){$('okpop').hidden=true;clearTimeout(okT);RO.forEach(i=>{$(i).readOnly=false})}
 function okPop(rec,edit){const xf=!!rec.xf,c=cOf(rec.cat),k=xf?'xf':kOf(rec.cat),kind=xf?'โอนเงิน':KN[k],l1=xf?accN(rec.acc)+' → '+accN(rec.to):(c?c.name:'')+' · บัญชี '+accN(rec.acc);
+RO.forEach(i=>{$(i).readOnly=true;$(i).blur()});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
 $('okpop').innerHTML=`<div class="okcard"><div class="okic">✓</div><div class="okt">${edit?'แก้ไขแล้ว':'บันทึกแล้ว'}</div><div class="oka">${kind} ${n(rec.amt)} บาท</div><div class="sub">${esc(l1)}<br>${thD(rec.date)}${rec.note?'<br>'+esc(rec.note):''}</div><button class="pri" id="okx">ตกลง</button></div>`;
-$('okpop').hidden=false;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}clearTimeout(okT);okT=setTimeout(()=>{$('okpop').hidden=true},2800);
-$('okx').onclick=()=>{$('okpop').hidden=true;clearTimeout(okT)}}
-$('okpop').onclick=e=>{if(e.target.id=='okpop'){$('okpop').hidden=true;clearTimeout(okT)}};
+$('okpop').hidden=false;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}clearTimeout(okT);okT=setTimeout(okClose,3200);
+$('okx').onclick=okClose;try{$('okx').focus({preventScroll:true})}catch(e){}}
+$('okpop').onclick=e=>{if(e.target.id=='okpop')okClose()};
 /* ---------- summary ---------- */
 let SP='m',SC=today(),SK='exp',SBY='g';
 function setCur(){const i=$('scur');if(SP=='d'){i.type='date';i.value=SC}else if(SP=='m'){i.type='month';i.value=SC.slice(0,7)}else{i.type='number';i.min=2020;i.max=2040;i.value=P(SC).y}}
